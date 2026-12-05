@@ -19,9 +19,9 @@ import 'core/theme/app_theme.dart';
 import 'features/chat/presentation/providers/chat_provider.dart';
 import 'firebase_options.dart';
 
-const _supabaseUrl = 'https://cmebycscxjeudegsqzmx.supabase.co';
+const _supabaseUrl = 'https://tfjyuxwksrblmxwwmakz.supabase.co';
 const _supabaseAnonKey =
-    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNtZWJ5Y3NjeGpldWRlZ3Nxem14Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgxMzEzNDIsImV4cCI6MjA5MzcwNzM0Mn0.K0dMmJ7Oi2RV-YfTNaHGhsUFySD_PatUBo2k0iYRJuQ';
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmanl1eHdrc3JibG14d3dtYWt6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NjkxNTUsImV4cCI6MjExMjA0NTE1NX0.VjApmeYaFnsnHtKvZv1l76Gj-2_Qo7DjJILdc40WZ5s';
 
 @pragma('vm:entry-point')
 Future<void> _onBackgroundMessage(RemoteMessage message) async {

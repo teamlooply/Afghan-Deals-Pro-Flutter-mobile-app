@@ -6,7 +6,7 @@ import 'property_listings_screen.dart';
 
 const _kBlue = Color(0xFF2258A8);
 const _kBaseUrl =
-    'https://cmebycscxjeudegsqzmx.supabase.co/storage/v1/object/public/category-images/properties';
+    'https://tfjyuxwksrblmxwwmakz.supabase.co/storage/v1/object/public/category-images/properties';
 
 class _Subtype {
   final String name;

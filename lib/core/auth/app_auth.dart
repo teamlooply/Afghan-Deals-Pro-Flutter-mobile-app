@@ -6,9 +6,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../features/auth/domain/entities/user_entity.dart';
 import '../../features/auth/data/models/user_model.dart';
 
-const _supabaseUrl = 'https://cmebycscxjeudegsqzmx.supabase.co';
+const _supabaseUrl = 'https://tfjyuxwksrblmxwwmakz.supabase.co';
 const _supabaseAnonKey =
-    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNtZWJ5Y3NjeGpldWRlZ3Nxem14Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgxMzEzNDIsImV4cCI6MjA5MzcwNzM0Mn0.K0dMmJ7Oi2RV-YfTNaHGhsUFySD_PatUBo2k0iYRJuQ';
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmanl1eHdrc3JibG14d3dtYWt6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NjkxNTUsImV4cCI6MjExMjA0NTE1NX0.VjApmeYaFnsnHtKvZv1l76Gj-2_Qo7DjJILdc40WZ5s';
 
 class AppAuth {
   static final fb.FirebaseAuth firebase = fb.FirebaseAuth.instance;
