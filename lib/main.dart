@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'dart:async';
+import 'dart:convert';
 
 import 'core/auth/app_auth.dart';
 import 'core/router/app_router.dart';
@@ -22,6 +23,22 @@ import 'firebase_options.dart';
 const _supabaseUrl = 'https://tfjyuxwksrblmxwwmakz.supabase.co';
 const _supabaseAnonKey =
     'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmanl1eHdrc3JibG14d3dtYWt6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NjkxNTUsImV4cCI6MjExMjA0NTE1NX0.VjApmeYaFnsnHtKvZv1l76Gj-2_Qo7DjJILdc40WZ5s';
+
+// True only when the JWT was issued by the Supabase project the app now points
+// at (compared via the `ref` claim). Anything else — most importantly a token
+// from the old, deleted project — is treated as stale.
+bool _sessionBelongsToCurrentProject(String accessToken) {
+  try {
+    final parts = accessToken.split('.');
+    if (parts.length < 2) return false;
+    final map = json.decode(utf8.decode(base64Url.decode(
+        base64Url.normalize(parts[1])))) as Map<String, dynamic>;
+    final expectedRef = Uri.parse(_supabaseUrl).host.split('.').first;
+    return map['ref'] == expectedRef;
+  } catch (_) {
+    return false;
+  }
+}
 
 @pragma('vm:entry-point')
 Future<void> _onBackgroundMessage(RemoteMessage message) async {
@@ -84,6 +101,20 @@ Future<void> main() async {
       authFlowType: AuthFlowType.pkce,
     ),
   );
+
+  // One-time cleanup after the backend migration. Any Supabase session left
+  // over from an older install was issued by the previous (now-deleted)
+  // project, so the new project cannot decode its JWT and every request fails
+  // with PGRST301. Detect such a stale session by the project ref embedded in
+  // its access token and clear it locally, so the app falls back to anon and
+  // the user can sign in again (which re-links to their restored account).
+  try {
+    final session = Supabase.instance.client.auth.currentSession;
+    if (session != null &&
+        !_sessionBelongsToCurrentProject(session.accessToken)) {
+      await Supabase.instance.client.auth.signOut(scope: SignOutScope.local);
+    }
+  } catch (_) {}
 
   await AppAuth.initializeSupabaseForCurrentAuth();
   if (AppAuth.isFirebaseAuthenticated) {
