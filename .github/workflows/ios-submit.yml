@@ -53,10 +53,10 @@ jobs:
             --app-id "$APP_ID" \
             --pre-release-version "${{ github.event.inputs.version_string }}" \
             --build-version-number "${{ github.event.inputs.build_number }}" \
-            --processing-state VALID --json \
+            --json \
             | python3 -c "import sys,json;d=json.load(sys.stdin);print(d[0]['id'] if d else '')")
           if [ -z "$BUILD_ID" ]; then
-            echo "::error::No VALID build ${{ github.event.inputs.version_string }}/${{ github.event.inputs.build_number }} found yet (still processing?). Try again in a few minutes."
+            echo "::error::Build ${{ github.event.inputs.version_string }}/${{ github.event.inputs.build_number }} not found on App Store Connect yet. Try again in a few minutes."
             exit 1
           fi
           echo "Resolved build id: $BUILD_ID"
